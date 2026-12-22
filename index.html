@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TruthScan — AI Fake News Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Galaxy Canvas -->
+  <canvas id="galaxy"></canvas>
+  <div class="nebula"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- ── POPUPS ── -->
+  <div class="popup-overlay" id="popup-welcome">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup('popup-welcome')">✕</button>
+      <span class="popup-icon">🌌</span>
+      <span class="popup-tag">WELCOME TO TRUTHSCAN</span>
+      <div class="popup-title">Fighting Fake News with <span>AI</span></div>
+      <p class="popup-text">TruthScan uses Groq AI to highlight possible credibility issues and suggest independent checks.</p>
+      <button class="popup-btn" onclick="closePopup('popup-welcome');window.location.href='detector.html'"> LAUNCH DETECTOR</button>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="popup-feature">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup('popup-feature')">✕</button>
+      <span class="popup-icon"></span>
+      <span class="popup-tag">DID YOU KNOW?</span>
+      <div class="popup-title">Think Before You <span>Share</span></div>
+      <p class="popup-text">TruthScan helps you look for credibility signals, red flags, and independent fact-checking resources. AI estimates can be wrong.</p>
+      <button class="popup-btn" onclick="closePopup('popup-feature')">GOT IT →</button>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="popup-cta">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup('popup-cta')">✕</button>
+      <span class="popup-icon"></span>
+      <span class="popup-tag">READY?</span>
+      <div class="popup-title">Try the <span>Detector</span> Now</div>
+      <p class="popup-text">Try a headline, article, or URL to get an AI-generated assessment.</p>
+      <button class="popup-btn" onclick="closePopup('popup-cta');window.location.href='detector.html'"> OPEN DETECTOR</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Truth<span>Scan</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">HOME</a>
+        <a href="detector.html" class="nav-link">DETECTOR</a>
+        <a href="detector.html" class="nav-cta">LAUNCH →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge reveal scale-in">
+      <div class="live-dot"></div>
+      <span>AI-POWERED FACT CHECKER · GROQ POWERED</span>
+    </div>
+    <h1 class="reveal">
+      <span class="line1">STOP FAKE NEWS</span><br/>
+      <span class="line2">Before It Spreads</span>
+    </h1>
+    <p class="hero-sub reveal">TruthScan uses Groq AI to assess headlines, article text, or URLs and suggest ways to verify them independently.</p>
+    <div class="hero-btns reveal">
+      <a href="detector.html" class="btn-primary"> LAUNCH DETECTOR</a>
+      <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">HOW IT WORKS ↓</button>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card reveal from-left"><div class="stat-num">0–100</div><div class="stat-label">CREDIBILITY SCORE</div></div>
+    <div class="stat-card reveal" style="transition-delay:0.1s"><div class="stat-num">3</div><div class="stat-label">INPUT METHODS</div></div>
+    <div class="stat-card reveal" style="transition-delay:0.2s"><div class="stat-num">4</div><div class="stat-label">FACT-CHECK SEARCH LINKS</div></div>
+    <div class="stat-card reveal from-right" style="transition-delay:0.3s"><div class="stat-num">AI</div><div class="stat-label">ASSISTED ANALYSIS</div></div>
+  </div>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-header reveal">
+      <div class="section-tag">CAPABILITIES</div>
+      <h2>Six Weapons Against Misinformation</h2>
+      <p>Every tool you need to fight fake news, in one interface.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal from-left"><div class="feature-icon">🎯</div><h3>CREDIBILITY SCORE</h3><p>Estimated 0–100 credibility score based on the submitted content.</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.1s"><div class="feature-icon">🤖</div><h3>AI EXPLANATION</h3><p>Groq AI explains in plain English why the content is or isn't credible.</p></div>
+      <div class="feature-card reveal from-right" style="transition-delay:0.2s"><div class="feature-icon">🚩</div><h3>RED FLAG SCAN</h3><p>Highlights suspicious words — vague sourcing, fear triggers, clickbait.</p></div>
+      <div class="feature-card reveal from-left" style="transition-delay:0.1s"><div class="feature-icon">🏛️</div><h3>SOURCE RATING</h3><p>Suggests a source reliability rating when enough information is available.</p></div>
+      <div class="feature-card reveal" style="transition-delay:0.2s"><div class="feature-icon">📊</div><h3>BIAS DETECTION</h3><p>Identifies hidden political or emotional bias in the language.</p></div>
+      <div class="feature-card reveal from-right" style="transition-delay:0.3s"><div class="feature-icon">🔍</div><h3>FACT-CHECK LINKS</h3><p>Search links to Snopes, PolitiFact, FactCheck.org and Reuters.</p></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-section" id="how">
+    <div class="section-header reveal">
+      <div class="section-tag">PROTOCOL</div>
+      <h2>Three Step Mission</h2>
+      <p>Explore credibility signals and check claims with independent sources.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step reveal from-left"><div class="step-num">01</div><h3>INPUT</h3><p>Drop in a headline, paste an article, or enter a URL from any source.</p></div>
+      <div class="step reveal" style="transition-delay:0.15s"><div class="step-num">02</div><h3>ANALYZE</h3><p>Groq AI scans for red flags, bias, source reliability, and patterns.</p></div>
+      <div class="step reveal from-right" style="transition-delay:0.3s"><div class="step-num">03</div><h3>VERDICT</h3><p>Get an AI estimate, explanation, and links for independent verification.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner reveal scale-in">
+      <h2>READY FOR THE TRUTH?</h2>
+      <p>AI-assisted analysis for public news content.</p>
+      <a href="detector.html" class="btn-primary"> LAUNCH DETECTOR</a>
+    </div>
+  </section>
+
+  <footer>TRUTHSCAN © 2025 · POWERED BY GROQ AI · BUILT WITH HTML CSS JS</footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Home page scroll popups
+    let popupShown = { feature: false, cta: false };
+    window.addEventListener('scroll', () => {
+      const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+      if (pct > 25 && !popupShown.feature) { popupShown.feature = true; setTimeout(() => openPopup('popup-feature'), 400); }
+      if (pct > 75 && !popupShown.cta) { popupShown.cta = true; setTimeout(() => openPopup('popup-cta'), 400); }
+    });
+    setTimeout(() => openPopup('popup-welcome'), 1200);
+  </script>
+</body>
+</html>

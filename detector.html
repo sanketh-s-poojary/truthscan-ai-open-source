@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detector — TruthScan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Galaxy Canvas -->
+  <canvas id="galaxy"></canvas>
+  <div class="nebula"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Truth<span>Scan</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="detector.html" class="nav-link active">DETECTOR</a>
+        <a href="detector.html" class="nav-cta">LAUNCH →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Detector Hero -->
+  <div class="detector-hero">
+    <div class="hero-badge">
+      <div class="live-dot"></div>
+      <span>LIVE AI ANALYSIS · GROQ POWERED</span>
+    </div>
+    <h1>FAKE NEWS DETECTOR</h1>
+    <p>Analyze a headline, article, or URL. AI estimates may be inaccurate; URLs are not fetched.</p>
+  </div>
+
+  <!-- Detector Card -->
+  <div class="detector-wrap">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setTab('headline',this)"> HEADLINE</button>
+        <button class="tab-btn" onclick="setTab('article',this)"> ARTICLE</button>
+        <button class="tab-btn" onclick="setTab('url',this)"> URL</button>
+      </div>
+
+      <div id="input-headline">
+        <input id="val-headline" class="text-input" type="text"
+          placeholder="Enter a news headline to analyze..."
+          onkeydown="if(event.key==='Enter')analyze()"/>
+      </div>
+      <div id="input-article" style="display:none">
+        <textarea id="val-article" class="text-area"
+          placeholder="Paste the full article text here..."></textarea>
+      </div>
+      <div id="input-url" style="display:none">
+        <input id="val-url" class="text-input" type="text"
+          placeholder="https://example.com/news-article..."
+          onkeydown="if(event.key==='Enter')analyze()"/>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+      <button class="analyze-btn" id="analyzeBtn" onclick="analyze()"> ANALYZE NOW</button>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+      <div class="galaxy-loader"></div>
+      <p>SCANNING THE COSMOS FOR TRUTH...</p>
+    </div>
+
+    <!-- Results -->
+    <div class="results" id="results"></div>
+  </div>
+
+  <footer>TRUTHSCAN © 2025 · POWERED BY GROQ AI · BUILT WITH HTML CSS JS</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
